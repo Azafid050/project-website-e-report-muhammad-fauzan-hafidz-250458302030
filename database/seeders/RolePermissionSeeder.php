@@ -22,6 +22,22 @@ class RolePermissionSeeder extends Seeder
             ]
         );
 
+        $warga = User::firstOrCreate(
+    ['email' => 'warga@example.com'],
+    [
+        'name' => 'Warga Satu',
+        'password' => Hash::make('password123'),
+        'email_verified_at' => now(),
+    ]
+);
+
+
+if (! $warga->hasRole('warga')) {
+    $warga->assignRole($wargaRole);
+}
+
+
+
         if (! $admin->hasRole('admin')) {                            // [8] Assign role admin
             $admin->assignRole($adminRole);
         }
