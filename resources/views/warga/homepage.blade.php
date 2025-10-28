@@ -24,47 +24,13 @@
           </a>
         </div>
 
-        <div class="mt-8 flex items-center space-x-8">
-          <div class="text-center">
-            <div class="text-2xl font-bold text-primary-600">2,847</div>
-            <div class="text-sm text-gray-600">Laporan Selesai</div>
-          </div>
-          <div class="text-center">
-            <div class="text-2xl font-bold text-primary-600">156</div>
-            <div class="text-sm text-gray-600">Dalam Proses</div>
-          </div>
-          <div class="text-center">
-            <div class="text-2xl font-bold text-primary-600">98%</div>
-            <div class="text-sm text-gray-600">Tingkat Kepuasan</div>
-          </div>
-        </div>
+        @livewire('warga.home-stats')
       </div>
 
       <div class="relative">
         <div class="bg-white rounded-2xl shadow-xl p-8">
-          <div class="flex items-center space-x-3 mb-6">
-            <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
-              <i class="fas fa-exclamation-triangle text-primary-600"></i>
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-900">Laporan Baru</h3>
-              <p class="text-sm text-gray-600">Jalan rusak di Jl. Sudirman</p>
-            </div>
-          </div>
-          <div class="space-y-3">
-            <div class="flex justify-between items-center">
-              <span class="text-sm text-gray-600">Status</span>
-              <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium">Dalam Review</span>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="text-sm text-gray-600">Prioritas</span>
-              <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">Tinggi</span>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="text-sm text-gray-600">Estimasi</span>
-              <span class="text-sm font-medium text-gray-900">3-5 hari kerja</span>
-            </div>
-          </div>
+          <h3 class="font-semibold text-gray-900 mb-6 text-center">Grafik Laporan Terbaru</h3>
+          <div id="warga-donut" class="mx-auto" style="width:100%;height:320px"></div>
         </div>
       </div>
     </div>
@@ -141,3 +107,7 @@
     </div>
   </section>
 @endsection
+
+@push('scripts')
+  {{-- scripts pushed by component --}}
+@endpush

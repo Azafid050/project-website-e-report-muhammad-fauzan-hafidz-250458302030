@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
 
   @stack('styles')
+  @livewireStyles
 </head>
 <body class="bg-gray-50">
   {{-- header --}}
@@ -27,6 +28,9 @@
   @include('warga.partials.footer')
 
   {{-- script umum --}}
+  <script src="{{ asset('assets/extensions/apexcharts/apexcharts.min.js') }}"></script>
+  @stack('scripts-base')
   @stack('scripts')
+  @livewireScripts
 </body>
 </html>

@@ -11,8 +11,8 @@
 
 
 <div class="page-content">
-    <section class="row justify-content-center">
-        <div class="col-12 col-lg-10">
+    <section class="row">
+        <div class="col-12">
             {{-- 4 kartu stats --}}
             <div class="row justify-content-center">
                 {{-- Card 1 --}}
@@ -69,12 +69,56 @@
                         </div>
                     </div>
                 </div>
+                {{-- Card 4 - Profile Card (Dynamic) --}}
+                <div class="col-6 col-lg-3 col-md-6">
+                    <div class="card">
+                        <div class="card-body py-4 px-2">
+                            <div class="d-flex align-items-center">
+                                <div class="avatar avatar-xl">
+                                    <img src="{{ asset('assets/compiled/jpg/1.jpg') }}" alt="Avatar">
+                                </div>
+                                <div class="ms-3 name">
+                                    <h5 class="font-bold">{{ $admin->name }}</h5>
+                                    <h6 class="text-muted mb-0">{{ '@' . Str::slug($admin->name) }}</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 
             </div>
-            {{-- Chart Laporan per Status --}}
-            <div class="row mt-4">
-                <div class="col-12">
-                    @livewire('admin.laporan-status-chart')
+            {{-- Charts Row: Bar (left) and Blue Pie (right) --}}
+            <div class="row mt-4 align-items-stretch g-3">
+                <div class="col-12 col-lg-9">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h4>Distribusi Laporan</h4>
+                        </div>
+                        <div class="card-body d-flex">
+                            <x-charts.admin-bar 
+                                :categories="$chartCategories"
+                                :series-diproses="$chartSeriesDiproses"
+                                :series-selesai="$chartSeriesSelesai"
+                                element-id="admin-bar"
+                                height="350"
+                            />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-3">
+                    <div class="card h-100">
+                        <div class="card-header text-center">
+                            <h4>Grafik</h4>
+                        </div>
+                        <div class="card-body" style="overflow: visible;">
+                            <x-charts.admin-donut 
+                                :selesai="$laporanSelesai"
+                                :diproses="$laporanDiproses"
+                                element-id="chart-visitors-profile-blue"
+                                height="300"
+                            />
+                        </div>
+                    </div>
                 </div>
             </div>
    
@@ -145,4 +189,7 @@
 @push('scripts')
     {{-- Script halaman dashboard (jika ada file khusus Mazer) --}}
     <script src="{{ asset('assets/static/js/pages/dashboard.js') }}"></script>
+    <script>
+        // scripts handled by blade components
+    </script>
 @endpush
